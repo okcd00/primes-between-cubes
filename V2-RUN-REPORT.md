@@ -46,7 +46,7 @@ rh_git=PASS
 
 ## B 已归档结果
 
-同版五定理对照 **PASS**，checker 退出码 0，耗时 314 秒；旧版五定理比较 **FAIL**，checker 退出码 1，在 `CauSeq.Completion.Cauchy` 处被拒绝；外层脚本退出码 3 表示上述两项结果并存。精确旧 cube bridge **NOT_RUN**，现有回执不能推断其通过或失败。B 不再重跑。详见 [B 线回执](B-SUMMARY.txt)。
+同版五定理对照 **PASS**，checker 退出码 0，耗时 314 秒；旧版五定理比较 **FAIL**，checker 退出码 1，在 `CauSeq.Completion.Cauchy` 处被拒绝；外层脚本退出码 3 表示上述两项结果并存。精确旧 cube bridge **NOT_RUN**，现有回执不能推断其通过或失败。B 不再重跑。详见 [B 线回执](https://github.com/okcd00/primes-between-cubes/blob/bec98ee6cf04869c8fa813895a15ac4ed4aada01/B-SUMMARY.txt)。
 
 ## C 原生合成
 
