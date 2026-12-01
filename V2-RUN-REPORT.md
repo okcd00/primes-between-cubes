@@ -1,6 +1,6 @@
 # V2 复验报告
 
-状态：**RUNNING**。截至 2026-12-02 01:47（北京时间），A 的 RH 依赖构建仍在运行；C 的前置模块已编译，最终原生模块正在编译。两线最终验收均未完成。
+状态：**RUNNING**。截至 2026-12-02 02:33（北京时间），A 的 RH 依赖构建仍在运行；C 的原生模块和四项公理审计已完成，独立题面编译正在进行。两线最终验收均未完成。
 
 ## A 原生合成
 
@@ -58,18 +58,18 @@ rh_git=PASS
 | 原生编译前置模块 PrattCore | PASS | Lean 退出 0；允许公理审计通过 |
 | 两个有限组与 SchoenfeldTightNumerics | PASS | 各模块 Lean 退出 0 |
 | SchoenfeldTightCore、Gate、All、Adapter | PASS | 各模块 Lean 退出 0；Adapter 有两条战术写法警告 |
-| `SchoenfeldCubeNative` | RUNNING | 整体尚无退出码 |
-| 原生声明与公理审计 | NOT_RUN | 尚无 |
+| `SchoenfeldCubeNative` | PASS | Lean 与最终编排退出 0 |
+| 原生声明与公理审计 | PASS | 0；RH、Schoenfeld 界及两条立方声明均仅依赖允许的三个公理 |
 
 固定 C 线提交 `642830bf082e5e6862e79a1b82ee1cd9e8d256e7`；Lean 4.35.0 `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`；Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`；紧凑版 RH `72fead102f663d5c7a407964a13dc0cf9d977207`；Schoenfeld `0e52d7b1a83fb548f6395546828a923a2e3d9627`。MIT 配方包 SHA-256 `0c1fcdea71d15fa40abfadda964e654eddb1961596f095335314a14cb1d62ee6` 核对通过。构建限于两个 CPU，内存保护用于优先保障 A。
 
 2026-11-30 17:35（北京时间）复核：实际 Lean 版本和提交、Mathlib、紧凑版 RH、Schoenfeld 的检出提交均与上述固定版本一致；**9** 个待编译原生源文件与固定 C 线源码逐一比较，退出码均为 **0**。这些回执仅证明输入一致；原生模块编译目前进行中，公理审计尚未执行。
 
-先前缓存下载的首个可操作错误为 curl TLS 初始化失败（退出 35）；改用机器现有证书包后续跑，缓存准备退出 0。实际 provider 构建已完成（退出 0）；PrattCore 的 Lean 编译退出 0，但出现三条弃用提示，原编排按警告检查退出 65。核对后保留原日志和对象，续跑编排仅允许这两类已识别的弃用提示，其他警告仍触发检查；后续 Core、Gate、All、Adapter 的 Lean 编译均退出 0。Adapter 有两条战术写法提示，编排退出 65；两条 Adapter 声明的公理输出均为 propext、Classical.choice、Quot.sound。已保留警告记录、核对已有对象哈希并从最终模块续跑；完整公理审计尚未完成。
+先前缓存下载的首个可操作错误为 curl TLS 初始化失败（退出 35）；改用机器现有证书包后续跑，缓存准备退出 0。实际 provider 构建已完成（退出 0）；PrattCore 的 Lean 编译退出 0，但出现三条弃用提示，原编排按警告检查退出 65。核对后保留原日志和对象，续跑编排仅允许这两类已识别的弃用提示，其他警告仍触发检查；后续 Core、Gate、All、Adapter 的 Lean 编译均退出 0。Adapter 有两条战术写法提示，编排退出 65；两条 Adapter 声明的公理输出均为 propext、Classical.choice、Quot.sound。已保留警告记录、核对已有对象哈希并从最终模块续跑；最终模块编译和四项公理审计已完成；两条立方声明均以 n ≥ 1 为适用范围，没有 RH 前提。最终原生对象 SHA-256 `7dd2cce642cb577de30685e777aa492351caa61d13af89cc068dd8366c8c657e`。
 
 ## C 独立复验
 
-**NOT_RUN**；尚无退出码，尚无同次成功原生构建和最终导出。独立题面源码已准备，其导出及哈希尚未核验；预期导出 SHA-256 `75a70364fb0d9026f3220cf0ebae361cefb2df217f82a0cbd3279407d6728968`。检查器固定提交 `5dc36dc15b7bee891a02406b78a8ac816a47baad`；目标为 `CubePrime.primeBetweenCubes` 和 `CubePrime.primeStrictlyBetweenConsecutiveCubes`。
+**RUNNING**；尚无退出码，隔离题面正在编译，其导出及哈希尚未核验；最终证明导出及匹配复验均为 **NOT_RUN**；预期导出 SHA-256 `75a70364fb0d9026f3220cf0ebae361cefb2df217f82a0cbd3279407d6728968`。检查器固定提交 `5dc36dc15b7bee891a02406b78a8ac816a47baad`；目标为 `CubePrime.primeBetweenCubes` 和 `CubePrime.primeStrictlyBetweenConsecutiveCubes`。
 
 2026-11-30 18:01（北京时间）复核：检查器检出提交与固定版本一致，跟踪文件改动检查退出码为 **0**，检查器可执行性检查退出码为 **0**；当前 Lean 4.35.0 工具链含 `leanexport`。这项准备检查 **PASS**，最终导出与独立复验仍为 **NOT_RUN**。
 
@@ -84,3 +84,5 @@ rh_git=PASS
 2026-12-02 01:15（北京时间）采样：A 及 C 编译进程运行中，cgroup 内存用量约 **14.2 GiB / 120 GiB**；最终验收尚无回执。
 
 2026-12-02 01:45（北京时间）采样：A 原进程运行，cgroup 内存用量约 **14.7 GiB / 120 GiB**。C 线审阅警告后于 01:47 续跑最终模块；最终验收尚无回执。
+
+2026-12-02 02:30（北京时间）采样：A 原进程运行，cgroup 内存用量约 **19.0 GiB / 120 GiB**。C 独立题面编译已启动，执行内存保护；最终匹配复验尚无回执。
