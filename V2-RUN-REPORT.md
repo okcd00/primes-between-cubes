@@ -1,6 +1,6 @@
 # V2 复验报告
 
-状态：**RUNNING**。截至 2026-12-02 03:21（北京时间），A 的 RH 依赖构建仍在运行；C 的最终导出退出 0，独立匹配复验已启动。两线最终验收均未完成。
+状态：**RUNNING**。截至 2026-12-02 03:35（北京时间），A 的 RH 依赖构建仍在运行；C 的原生检查与独立匹配复验已完成。
 
 ## A 原生合成
 
@@ -69,7 +69,7 @@ rh_git=PASS
 
 ## C 独立复验
 
-**RUNNING**；隔离题面编译及导出退出码 **0**，大小 **793,592** 字节，SHA-256 核对通过；最终证明导出退出码 **0**，SHA-256 `735e5e714a835a0b05288f13dc6166cb03a8d66f32d538b8dbb955a6328c3cfe`；独立匹配复验正在运行；预期导出 SHA-256 `75a70364fb0d9026f3220cf0ebae361cefb2df217f82a0cbd3279407d6728968`。检查器固定提交 `5dc36dc15b7bee891a02406b78a8ac816a47baad`；目标为 `CubePrime.primeBetweenCubes` 和 `CubePrime.primeStrictlyBetweenConsecutiveCubes`。
+**PASS**；独立复验退出码 **0**。隔离题面编译及导出退出码 **0**，大小 **793,592** 字节，SHA-256 核对通过；最终证明导出退出码 **0**，SHA-256 `735e5e714a835a0b05288f13dc6166cb03a8d66f32d538b8dbb955a6328c3cfe`；独立匹配复验已通过；预期导出 SHA-256 `75a70364fb0d9026f3220cf0ebae361cefb2df217f82a0cbd3279407d6728968`。检查器固定提交 `5dc36dc15b7bee891a02406b78a8ac816a47baad`；目标为 `CubePrime.primeBetweenCubes` 和 `CubePrime.primeStrictlyBetweenConsecutiveCubes`。
 
 2026-11-30 18:01（北京时间）复核：检查器检出提交与固定版本一致，跟踪文件改动检查退出码为 **0**，检查器可执行性检查退出码为 **0**；当前 Lean 4.35.0 工具链含 `leanexport`。这项准备检查 **PASS**，最终导出与独立复验仍为 **NOT_RUN**。
 
@@ -89,4 +89,23 @@ rh_git=PASS
 
 2026-12-02 02:50（北京时间）：隔离题面哈希符合固定值；最终导出使用本次原生对象，设置内存保护，独立匹配尚无回执。
 
-2026-12-02 03:21（北京时间）：C 导出关联原生对象 `7dd2cce642cb577de30685e777aa492351caa61d13af89cc068dd8366c8c657e`，已启动固定检查器的受内存保护的独立复验，尚无结果。
+2026-12-02 03:21（北京时间）：C 导出关联原生对象 `7dd2cce642cb577de30685e777aa492351caa61d13af89cc068dd8366c8c657e`，已启动固定检查器的受内存保护的独立复验，最终结果见下方回执。
+
+2026-12-02 03:35（北京时间）C 独立复验脱敏回执：
+
+```text
+checker_source=5dc36dc15b7bee891a02406b78a8ac816a47baad
+checker_binary_sha256=588c0b86a3cb5e9fbee489ec1d609435599d82b155df1bb4f5e6886d43e3a12e
+jobs=1
+input_bytes=5209477993
+context_bytes=793592
+isolated_challenge_sha256=75a70364fb0d9026f3220cf0ebae361cefb2df217f82a0cbd3279407d6728968
+candidate_final_sha256=735e5e714a835a0b05288f13dc6166cb03a8d66f32d538b8dbb955a6328c3cfe
+final_axioms=Classical.choice,Quot.sound,propext
+con-leche: accepted 385 declarations, 2 axioms justified by the solution (206394 declarations accepted) (--verified)
+con-leche: axiom CubePrime.primeBetweenCubes justified by the solution
+con-leche: axiom CubePrime.primeStrictlyBetweenConsecutiveCubes justified by the solution
+mode=match-final-435 step=compare_passed exit=0
+```
+
+A 线继续运行，最近 cgroup 内存用量约 **25.4 GiB / 120 GiB**。
