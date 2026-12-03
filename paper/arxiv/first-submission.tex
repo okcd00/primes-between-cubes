@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={Primes Between Consecutive Cubes in Lean},pdfauthor={Dian Chen}]{hyperref}
+\usepackage[expansion=false]{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{Primes Between Consecutive Cubes in Lean}
+\author{Dian Chen\\\texttt{joshua.cd@alibaba-inc.com}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a reproducible Lean 4 formalization of the existence of a prime
+strictly between consecutive positive integer cubes. The proof combines
+an explicit Schoenfeld bound for Chebyshev's function with finite
+certificates checked by the Lean kernel. The final declarations have no
+Riemann hypothesis premise: the imported bound is derived from a formal
+proof of RH. A separate con-leche run checked the exported proof against
+an independently built specification of the two equivalent final
+statements. The contribution is the direct formalization of the cube
+theorem and its replay artifact, not the first proof of prime existence
+in these intervals.
+\end{abstract}
+
+\begin{theorem}
+For every integer \(n\ge1\) there exists a prime \(p\) with
+\(n^3<p<(n+1)^3\).
+\end{theorem}
+
+\noindent\textbf{Code and reproducibility.}
+\href{https://github.com/okcd00/primes-between-cubes}{GitHub repository};
+\href{https://github.com/okcd00/primes-between-cubes/tree/642830bf082e5e6862e79a1b82ee1cd9e8d256e7/research/cryptids/distributed/schoenfeld-435}{pinned Lean source (\texttt{642830b})};
+\href{https://github.com/okcd00/primes-between-cubes/releases/tag/v2}{v2 GitHub Release}
+(replay scripts, certificates, and checksums).
+
+\section{The large range}
+Write \(\psi,\theta\) for the Chebyshev functions in Mathlib. The imported Schoenfeld bound \cite[Theorem~10]{schoenfeld} gives
+\[
+  |\psi(x)-x|<\frac{\sqrt{x}(\log x)^2}{8\pi}\qquad(x\ge 366/5).
+\]
+We also use \(\theta(x)\le\psi(x)\) and
+\(\psi(x)-\theta(x)\le2\sqrt{x}\log x\) for \(x\ge1\) in the endpoint
+estimates. Set \(m=n+1\), \(a=(m-1)^3\), \(b=m^3\). For \(m\ge512\),
+both endpoints are above \(366/5\). Bound the error at \(a\) by that at
+\(b\), using the monotonicity of the nonnegative factors on this range.
+With \(\pi\ge3\) and \(\log b=3\log m\), we obtain
+\[
+ \theta(b)-\theta(a)>
+  b-a-\sqrt b\left(\tfrac34(\log m)^2+6\log m\right).
+\]
+Here only the upper endpoint needs the bound on \(\psi-\theta\).
+
+For the numerical bound, let \(t=(m/512)^{1/4}\ge1\).
+The first four terms of the exponential series at \(7/10\) sum to
+\(12013/6000>2\), so \(\log 512\le 63/10\). Using
+\(\log t\le t-1\) gives
+\(\log m\le 63/10+4(t-1)\le(63/10)t\).
+Consequently
+\[
+ \tfrac34(\log m)^2+6\log m
+   \le \tfrac{27027}{400}t^2
+   <\tfrac{299}{100}\sqrt m,
+\]
+where \(\sqrt{512}\ge181/8\) and
+\((299/100)(181/8)-27027/400=13/160>0\).
+Multiplying by \(\sqrt b=m\sqrt m\) gives an error strictly less than
+\((299/100)m^2\). Since \(3m\le(3/512)m^2\) and \(3/512<1/100\),
+\(b-a=3m^2-3m+1\ge(299/100)m^2\). Thus \(\theta(b)>\theta(a)\).
+For integer endpoints, the prime sums defining \(\theta\) would agree
+if \((a,b]\) contained no prime. Since \(m\) is an integer at least 512, the upper endpoint \(b=m^3\) is
+composite, giving the strict upper inequality.
+
+\section{The finite range and the Lean assembly}
+The finite development supplies certificates for \(1\le n\le512\),
+in two groups of 256 intervals. Each group combines four batches
+whose checks evaluate with \texttt{decide +kernel}. The final split uses
+the finite prefix for \(n<511\) and the analytic estimate for \(n\ge511\);
+the finite certificates at \(n=511,512\) overlap the analytic range.
+
+The adapter specializes the analytic argument to the Mathlib Chebyshev
+functions. The native file \texttt{SchoenfeldCubeNative.lean} imports
+\texttt{BoundSolution} from the pinned upstream build and supplies its
+\texttt{schoenfeld\_strict\_bound} to the adapter. The two checked declarations are
+\texttt{CubePrime.primeBetweenCubes} and
+\texttt{CubePrime.primeStrictlyBetweenConsecutiveCubes}. The former
+uses a named predicate; the latter writes the same strict existential
+statement explicitly. Neither takes RH as a hypothesis.
+
+\section{Verification record}
+The \href{https://github.com/okcd00/primes-between-cubes/tree/642830bf082e5e6862e79a1b82ee1cd9e8d256e7/research/cryptids/distributed/schoenfeld-435}{pinned source and replay instructions}
+use Lean 4.35.0, Mathlib \texttt{56a00585}, the compact RH source
+\texttt{72fead10}, and the Schoenfeld formalization \texttt{0e52d7b1}.
+The compact provider \cite{sernau} was checked independently at Waterloo
+\cite{waterloo}; MIT separately verified the Schoenfeld composition
+\cite{sutherland}. Neither report covers the cube-specific replay.
+In the \href{https://github.com/okcd00/primes-between-cubes/blob/0088d0654c62f0aef2fc59b3290aaad78c77b8a2/V2-RUN-REPORT.md}{native and independent run receipt},
+the native build and its wrapper exited zero. The terminal receipt is
+2026-12-01 at 19:35 UTC (2026-12-02 at 03:35 UTC+08). The native audits of the RH statement,
+the Schoenfeld bound and the two cube statements reported only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The separately built exact challenge matched its pinned export digest.
+The candidate export from that native build and its independent con-leche
+comparison both exited zero. In verified mode, con-leche accepted the
+same export and matched the two exact statements against the separate
+challenge (206,394 candidate declarations and 385 challenge declarations).
+The wrapper also audited the candidate's exported declarations.
+These are two forms of the same theorem. The upstream verification of
+the Schoenfeld bound is separate from these checks.
+
+An earlier verification route attempted to link the cube theorem
+directly to the original Lean 4.33.1 RH development. The release
+instead uses the compact Lean 4.35.0 development through the
+Schoenfeld bound. The successful checks reported here are for the
+latter route only.
+
+\section{Prior work}
+Caldwell and Cheng proved the cube theorem assuming RH \cite[Lemma~5]{caldwell}.
+Diouf later claimed the full-range result by a different argument
+\cite[Section~3]{diouf}; the equality used in the passage from (29) to (30)
+is not justified by the preceding argument. Johnston et al.~\cite{johnston}
+give a large finite-range prime result and an all-range almost-prime result.
+
+O'Neill et al.~\cite[Theorem~1]{oneill} give prime existence between consecutive
+integer \(11/5\) powers. This implies the cube theorem: for \(n\ge3\) the
+increase of \(x^{15/11}\) on \([n,n+1]\) exceeds 2, so the interval contains
+consecutive integer bases whose \(11/5\) powers fit between the cubes. The
+primes \(2\) and \(11\) handle \(n=1,2\). Their Appendix~H describes a
+Lean development that takes RH, cited results and finite computations
+as hypotheses.
+
+Koch \cite{koch} gives a stronger count of at least \(\max\{4,2n+1\}\)
+primes, applying Schoenfeld's bound for \(\theta\) for \(n\ge15\) and
+checking the first fourteen intervals by exact arithmetic. That work
+does not provide a Lean formalization.
+
+The \texttt{cramer-rh} development \cite{cramer} imports a formal RH proof
+and supplies a Lean version, without an RH premise, of the closed-interval
+theorem of Carneiro, Milinovich and Soundararajan \cite[Theorem~5]{cms}.
+That theorem implies the cube statement: at \(x=n^3\), \(n\ge2\), its
+interval length \((22/25)\sqrt{x}\log x\) is at most
+\((66/25)n^2<(n+1)^3-n^3\), since \(\log n\le\sqrt n\). The lower endpoint
+is composite, and \(p=2\) handles \(n=1\). The cube-specific formalization
+here uses a separate, direct Schoenfeld-\(\psi\) route.
+
+\paragraph{Acknowledgment.}
+The batched finite checker adapts elementary Lean lemmas from Steve
+Hubbard's GoldbachLean Pratt certificate implementation; the pinned source
+preserves attribution and its Apache 2.0 notice.
+
+\paragraph{Use of generative AI.}
+OpenAI Dot assisted with proof development, Lean implementation, preparation
+of the replay package, literature checking, and manuscript preparation. The claims of machine verification refer to the recorded
+Lean and con-leche runs, not to the AI's assessment.
+
+
+\section{Reproducing the verification}
+The \href{https://github.com/okcd00/primes-between-cubes/releases/tag/v2}{archived v2 release}
+contains the pinned cube source and
+finite data, the isolated challenge, a bootstrap script, a manifest and
+the reference receipt. It fetches, rather than redistributes, the pinned
+upstream dependencies. The build and checker are separate phases:
+\begin{enumerate}
+\item Build the MIT Schoenfeld example at the recorded source pins.
+Compile the nine cube modules using the same Lean and Mathlib, taking the
+bound from the upstream solution. Record the final native object's digest
+and the four axiom audits.
+\item In a separate build directory, export the exact challenge using
+only Mathlib as a proof dependency. Export the candidate from the audited
+native object. Check the challenge against its pinned digest.
+\item With con-leche at \texttt{5dc36dc1}, run verified comparison of
+the two statements. Require both target justifications and exit zero.
+Match the checker input digest to the digest recorded when exporting the
+native result. Existing authenticated exports can be compared without
+building the upstream proof again.
+\end{enumerate}
+The reference candidate export is 5,209,477,993 bytes; the isolated
+challenge is 793,592 bytes. Their reference SHA-256 digests are:
+\begin{quote}\small
+Candidate: \par
+\texttt{735e5e714a835a0b05288f13dc6166cb03a8d66f32d538b8dbb955a6328c3cfe}
+\par\smallskip
+Challenge: \par
+\texttt{75a70364fb0d9026f3220cf0ebae361cefb2df217f82a0cbd3279407d6728968}
+\end{quote}
+These digests identify the reference bytes; they do not replace proof
+checking. The bundled driver was tested for package integrity and
+preflight checks. The end-to-end verification evidence is the recorded
+reference run; package checks do not constitute a separate proof replay.
+\begin{thebibliography}{11}
+\bibitem{schoenfeld} L. Schoenfeld, \emph{Sharper bounds for the Chebyshev functions \(\theta(x)\) and \(\psi(x)\). II}, Math. Comp. \textbf{30} (1976), 337--360.
+\href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{DOI}.
+
+\bibitem{sernau} L. Sernau, \emph{Compact Lean formalization of the Riemann hypothesis}, software, 2026, commit \texttt{72fead10}.
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}{Pinned source}.
+
+\bibitem{waterloo} M. Rubinstein, \emph{Independent check of the compact Lean formalization}, verification report, University of Waterloo, 26 November 2026.
+\href{https://mrubinst.github.io/grh-lean-compact-check/}{Report}.
+
+\bibitem{sutherland} A. V. Sutherland, \emph{Independent verification of the shortened Lean proofs of RH and GRH}, verification report, MIT, 2026, section on Schoenfeld's bound.
+\href{https://math.mit.edu/~drew/shortgrh/\#an-arithmetic-consequence-schoenfelds-bound}{Report}.
+
+\bibitem{caldwell} C. K. Caldwell and Y. Cheng, \emph{Determining Mills' constant and a note on Honaker's problem}, J. Integer Seq. \textbf{8} (2005), Article 05.4.1.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL8/Caldwell/caldwell78.pdf}{Journal PDF}.
+
+\bibitem{diouf} M. Diouf, \emph{The gap \(g_n\) between two consecutive primes satisfies \(g_n=O(p_n^{2/3})\)}, preprint, 2020.
+\href{https://arxiv.org/abs/2004.10528}{arXiv:2004.10528}.
+
+\bibitem{johnston} D. R. Johnston, J. P. Sorenson, S. N. Thomas, and J. E. Webster, \emph{Primes and almost primes between cubes}, preprint, 2026.
+\href{https://arxiv.org/abs/2601.15564}{arXiv:2601.15564}.
+
+\bibitem{oneill} C. O'Neill and M. Kirkby, with Astra and Fable, \emph{A prime between every two consecutive \(11/5\)-th powers}, preprint, 24 November 2026.
+\href{https://charlesponeill.com/maths-releases/legendre/}{Project page}.
+
+\bibitem{koch} B. L. Koch, \emph{The number of primes between consecutive cubes}, preprint, 29 November 2026.
+\href{https://doi.org/10.5281/zenodo.24658214}{Zenodo DOI}.
+
+\bibitem{cramer} \emph{cramer-rh: unconditional prime-interval formalization}, software, 2026, commit \texttt{c465db4}.
+\href{https://github.com/senamakel/cramer-rh/blob/c465db4c64dcfd914075a76ac0ed66d1a05151d8/Unconditional/CramerUnconditional.lean}{Pinned source}.
+
+\bibitem{cms} E. Carneiro, M. B. Milinovich, and K. Soundararajan, \emph{Fourier optimization and prime gaps}, Comment. Math. Helv. \textbf{94} (2019), 533--568.
+\href{https://doi.org/10.4171/CMH/467}{DOI}.
+\end{thebibliography}
+\end{document}
+
