@@ -1,6 +1,6 @@
 # V2 复验报告
 
-状态：**RUNNING**。截至 2026-12-02 14:35（北京时间），A 的 RH 依赖构建仍在运行；C 的原生检查与独立匹配复验已完成。
+状态：**A 已按用户要求停止；C 已通过**。此前状态：截至 2026-12-02 14:35（北京时间），A 的 RH 依赖构建仍在运行；C 的原生检查与独立匹配复验已完成。
 
 ## A 原生合成
 
@@ -11,7 +11,7 @@
 | cube_git、cube_setup、cube_data | PASS | 0 |
 | cube_dependencies、cube_analytic、cube_finite | PASS | 0；有限验证 64/64 组 |
 | rh_git | PASS | 0 |
-| rh_build | RUNNING | 尚无；依赖模块继续构建 |
+| rh_build | FAIL（用户主动停止） | 143；构建在该阶段终止 |
 | native_composition、RH 与两条立方声明的公理审计 | NOT_RUN | 尚无 |
 
 固定版本：运行脚本提交 `b62a2fb90f3736f56d1d2fc5aeef27e4f47ce1c8`；Lean 4.33.1 `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`；Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`；RH `58afe6f4b8167e8945f7c82954b0fc477541f9d0`。后续须确认实际导入该 RH 的 Main、`native_composition=PASS` 和运行退出码 0，且 RH 与两条立方声明仅依赖允许的三个公理、无额外数学前提。
@@ -111,3 +111,7 @@ mode=match-final-435 step=compare_passed exit=0
 A 线继续运行，最近 cgroup 内存用量约 **25.4 GiB / 120 GiB**。
 
 2026-12-02 14:35（北京时间）采样：A 的 Lake 进程仍在 `rh_build`，有新模块完成；cgroup 内存用量约 **11.1 GiB / 120 GiB**。原生验收与 A 独立复验尚无结果。
+
+## A 线停止记录
+
+2026-12-03 18:06（北京时间）：按用户要求停止 A 线 RH 构建；原 Lake 进程已退出。summary 记录 `rh_build=FAIL`、`exit=143`、`stopped_at=rh_build`、`independent_export_replay=NOT_RUN`。退出由主动停止导致；原生合成和独立复验未完成。C 线的通过结果不代表 A 线通过。
