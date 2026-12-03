@@ -6,7 +6,7 @@ For every positive integer `n`, there is a prime `p` such that `n^3 < p < (n+1)^
 
 ## Call for Help: arXiv Endorsement (math.NT)
 
-Dian Chen is seeking an arXiv endorsement to submit this Lean formalization to Number Theory (`math.NT`). If you are eligible to endorse submissions in `math.NT` and are comfortable endorsing after reviewing the [v2 manuscript (PDF)](https://github.com/okcd00/primes-between-cubes/releases/download/v2/primes-between-cubes-v2.pdf), please enter **`9SH89G`** in the [arXiv endorsement form](https://arxiv.org/auth/endorse). Thank you for considering the request.
+Dian Chen is seeking an arXiv endorsement to submit this Lean formalization to Number Theory (`math.NT`). If you are eligible to endorse submissions in `math.NT` and are comfortable endorsing after reviewing the [current arXiv review manuscript (PDF)](https://github.com/okcd00/primes-between-cubes/releases/download/v2/v2.well-formed.pdf), please enter **`9SH89G`** in the [arXiv endorsement form](https://arxiv.org/auth/endorse). Thank you for considering the request.
 
 **Earliest documented v2 milestones (UTC):**
 
