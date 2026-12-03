@@ -4,11 +4,11 @@ For every positive integer `n`, there is a prime `p` such that `n^3 < p < (n+1)^
 
 **Current verified release: [v2](https://github.com/okcd00/primes-between-cubes/releases/tag/v2).** The final Lean theorem has no explicit Riemann hypothesis (RH) premise. It uses a Schoenfeld bound derived from a pinned upstream formal proof of RH. The contribution is the Lean formalization and its reproducible, independently checked proof export; the implication from RH is classical.
 
-## Call for Help: arXiv Endorsement (math.NT)
+## arXiv Endorsement
 
-Dian Chen is seeking an arXiv endorsement to submit this Lean formalization to Number Theory (`math.NT`). If you are eligible to endorse submissions in `math.NT` and are comfortable endorsing after reviewing the [current arXiv review manuscript (PDF)](https://github.com/okcd00/primes-between-cubes/releases/download/v2/v2.well-formed.pdf), please enter **`9SH89G`** in the [arXiv endorsement form](https://arxiv.org/auth/endorse). Thank you for considering the request.
+I am sincerely grateful to **yaosenhan20** for kindly providing the arXiv endorsement that lets me submit this work to Number Theory (`math.NT`). Thank you for helping me take this first step.
 
-**Earliest documented v2 milestones (UTC):**
+### Earliest documented v2 milestones (UTC)
 
 - **1 December 2026, 19:35:** The [reference run receipt](https://github.com/okcd00/primes-between-cubes/blob/0088d0654c62f0aef2fc59b3290aaad78c77b8a2/V2-RUN-REPORT.md#L94-L109) records that Lean compilation and independent con-leche replay had passed, with both formulations matched to the exact specification.
 - **2 December 2026, 00:17:** The first completed v2 manuscript PDF was delivered to the author. The [public v2 release](https://github.com/okcd00/primes-between-cubes/releases/tag/v2) followed later that day and contains the release PDF, reproducibility bundle, and full project source.
