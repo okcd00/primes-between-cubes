@@ -1,6 +1,6 @@
 # V2 revalidation status
 
-Current state: RUNNING
+Current state: STOPPED; inspect summary and exit status
 
 ## Previous attempt
 
@@ -43,6 +43,10 @@ The RH dependency fetch failed: LeanSearchClient returned an empty server respon
     finite_groups=64/64
     candidate_sha256=fc3053b39f17074f257eda1798041a8b33c7eaa2cb72c611c7764bef9a599b1d
     rh_git=PASS
+    rh_build=FAIL
+    exit=143
+    stopped_at=rh_build
+    independent_export_replay=NOT_RUN
 
 ## Selected axiom audit evidence
 
