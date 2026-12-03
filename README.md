@@ -6,7 +6,7 @@ For every positive integer `n`, there is a prime `p` such that `n^3 < p < (n+1)^
 
 ## arXiv submission
 
-*Primes Between Consecutive Cubes in Lean* was submitted to arXiv (`math.NT`) on **3 December 2026**. The [exact submitted LaTeX source](https://github.com/okcd00/primes-between-cubes/blob/3eebee657468589e96abb92ec3f9c79b0b2f23c5/paper/arxiv/first-submission.tex) is preserved here. The manuscript documents the verified **v2 proof**; it is distinct from the conditional **v1 proof**. Submission does not imply public posting or peer review.
+*Primes Between Consecutive Cubes in Lean* was submitted to arXiv (`math.NT`) on **3 December 2026**. The [exact submitted LaTeX source](https://github.com/okcd00/primes-between-cubes/blob/3eebee657468589e96abb92ec3f9c79b0b2f23c5/paper/arxiv/first-submission.tex) is preserved in the [`arxiv-submission-v1` archive](https://github.com/okcd00/primes-between-cubes/releases/tag/arxiv-submission-v1). The manuscript documents the verified **v2 proof**; it is distinct from the conditional **v1 proof**. Submission does not imply public posting or peer review.
 
 ## arXiv Endorsement
 
