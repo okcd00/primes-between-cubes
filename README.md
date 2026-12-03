@@ -2,7 +2,11 @@
 
 For every positive integer `n`, there is a prime `p` such that `n^3 < p < (n+1)^3`.
 
-**Current verified release: [v2](https://github.com/okcd00/primes-between-cubes/releases/tag/v2).** The final Lean theorem has no explicit Riemann hypothesis (RH) premise. It uses a Schoenfeld bound derived from a pinned upstream formal proof of RH. The contribution is the Lean formalization and its reproducible, independently checked proof export; the implication from RH is classical.
+**Current verified proof release: [v2](https://github.com/okcd00/primes-between-cubes/releases/tag/v2).** The final Lean theorem has no explicit Riemann hypothesis (RH) premise. It uses a Schoenfeld bound derived from a pinned upstream formal proof of RH. The contribution is the Lean formalization and its reproducible, independently checked proof export; the implication from RH is classical.
+
+## arXiv submission
+
+*Primes Between Consecutive Cubes in Lean* was submitted to arXiv (`math.NT`) on **3 December 2026**. The [exact submitted LaTeX source](https://github.com/okcd00/primes-between-cubes/blob/3eebee657468589e96abb92ec3f9c79b0b2f23c5/paper/arxiv/first-submission.tex) is preserved here. The manuscript documents the verified **v2 proof**; it is distinct from the conditional **v1 proof**. Submission does not imply public posting or peer review.
 
 ## arXiv Endorsement
 
@@ -30,7 +34,7 @@ flowchart TB
     Start --> V1["Nov 22 · v1: conditional proof checked and written up"]
     V1 --> V2["Nov 22 · v2 goal: discharge the RH hypothesis"]
     V2 --> A["Nov 22–24 · A: configure Linux and build original RH"]
-    A -.-> Open["Dec 1 · A still running at v2 sign-off"]
+    A -.-> Open["Dec 3 · A closed without final verification"]
     RH -.-> Short["Nov 25 · Upstream compact RH rewrite"]
     A --> C["Nov 28 · C: compact RH via Schoenfeld"]
     Short --> C
@@ -58,7 +62,8 @@ All dates are in 2026. Times are UTC; entries without an exact timestamp are rec
 | **Dec 1, 19:35** | **v2 completed via Route C.** Native Lean compilation and axiom audit passed; con-leche matched both final statements against the isolated specification using the same proof export. It was already **Dec 2, 03:35 in China (UTC+8)**. Route A was still building at this checkpoint; the completed conditional v1 was not affected. [Verification receipt](https://github.com/okcd00/primes-between-cubes/blob/0088d0654c62f0aef2fc59b3290aaad78c77b8a2/V2-RUN-REPORT.md#L94-L109) |
 | **Dec 2, 00:17** | First completed **v2 manuscript PDF** delivered to the author. The public [v2 release](https://github.com/okcd00/primes-between-cubes/releases/tag/v2) followed later that day, with the paper, source and reproducibility bundle. |
 | **Dec 1–3** | Began seeking help on Dec 1 with the `math.NT` endorsement requirement that blocked arXiv submission. The public README request went up on Dec 3. |
-| **Dec 3** | Received the `math.NT` endorsement and submitted the v2 manuscript to arXiv, as confirmed by the author. This is the submission milestone, not the public posting date. [Endorsement acknowledgment](#arxiv-endorsement) |
+| **Dec 3** | Received the `math.NT` endorsement and submitted *Primes Between Consecutive Cubes in Lean* to arXiv. The submitted manuscript documents the v2 proof; the submission date is not the public posting date. [Endorsement acknowledgment](#arxiv-endorsement) |
+| **Dec 3** | The verification handoff records that **Route A was deliberately stopped** after its cube-side checks passed; it did not finish the original RH build, final composition or independent replay. Route C remains the verified v2 route. No change to the theorem or its verification evidence. |
 
 ## Proof development
 
