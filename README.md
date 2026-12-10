@@ -6,7 +6,9 @@ For every positive integer `n`, there is a prime `p` such that `n^3 < p < (n+1)^
 
 ## arXiv submission
 
-*Primes Between Consecutive Cubes in Lean* was submitted to arXiv (`math.NT`) on **3 December 2026**. The [exact submitted LaTeX source](https://github.com/okcd00/primes-between-cubes/blob/3eebee657468589e96abb92ec3f9c79b0b2f23c5/paper/arxiv/first-submission.tex) is preserved in the [`arxiv-submission-v1` archive](https://github.com/okcd00/primes-between-cubes/releases/tag/arxiv-submission-v1). The manuscript documents the verified **v2 proof**; it is distinct from the conditional **v1 proof**. Submission does not imply public posting or peer review.
+**Public preprint:** [arXiv:2612.13952v1](https://arxiv.org/abs/2612.13952v1) · [PDF](https://arxiv.org/pdf/2612.13952v1). Announced in Number Theory (`math.NT`) on **10 December 2026**.
+
+*Primes Between Consecutive Cubes in Lean* was first submitted to arXiv (`math.NT`) on **3 December 2026**. The [original submission’s LaTeX source](https://github.com/okcd00/primes-between-cubes/blob/3eebee657468589e96abb92ec3f9c79b0b2f23c5/paper/arxiv/first-submission.tex) is preserved in the [`arxiv-submission-v1` archive](https://github.com/okcd00/primes-between-cubes/releases/tag/arxiv-submission-v1). The manuscript documents the verified **v2 proof**; it is distinct from the conditional **v1 proof**. The arXiv posting is a preprint and does not imply peer review.
 
 ## arXiv Endorsement
 
