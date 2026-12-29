@@ -1,5 +1,7 @@
 # Primes between consecutive cubes
 
+[![Paperlane Lean: builds](https://pragyaangaur.dev/paperlane/lean/okcd00/primes-between-cubes.svg)](https://pragyaangaur.dev/paperlane/lean/okcd00/primes-between-cubes.html)
+
 For every positive integer `n`, there is a prime `p` such that `n^3 < p < (n+1)^3`.
 
 **Current verified proof release: [v2](https://github.com/okcd00/primes-between-cubes/releases/tag/v2).** The final Lean theorem has no explicit Riemann hypothesis (RH) premise. It uses a Schoenfeld bound derived from a pinned upstream formal proof of RH. The contribution is the Lean formalization and its reproducible, independently checked proof export; the implication from RH is classical.
